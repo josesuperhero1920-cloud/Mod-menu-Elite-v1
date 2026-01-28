@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MENU ELITE V5</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #painel {
+            width: 100%;
+            max-width: 330px;
+            background: #111;
+            border: 2px solid #4a90e2;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(74, 144, 226, 0.4);
+        }
+
+        .header { 
+            background: #4a90e2; 
+            padding: 15px; 
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 18px; 
+        }
+
+        #login-area { padding: 20px; text-align: center; }
+
+        .venda-texto {
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .zap { color: #4a90e2; font-weight: bold; display: block; margin-top: 5px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #333;
+            color: #0f0;
+            text-align: center;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-blue { background: #4a90e2; color: white; }
+        .btn-green { background: #28a745; color: white; margin-top: 15px; }
+
+        #opcoes { display: none; padding: 10px; }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #222;
+        }
+
+        .checkbox { width: 20px; height: 20px; accent-color: #4a90e2; }
+
+        #loading-zone { display: none; padding: 20px; text-align: center; }
+        .bar-bg { width: 100%; background: #222; height: 10px; border-radius: 5px; margin-top: 10px; }
+        .bar-fill { width: 0%; background: #4a90e2; height: 100%; border-radius: 5px; transition: 0.1s; }
+
+        /* Mensagem Final Estilizada */
+        #final-msg {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .aviso-critico {
+            color: #ff4444;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="painel">
+        <div class="header" id="titulo">SISTEMA DE LOGIN</div>
+
+        <div id="login-area">
+            <span class="venda-texto">
+                Adquira sua key entre em contato:
+                <span class="zap">55+ 87 9649-3590</span>
+            </span>
+            <input type="text" id="key" placeholder="INSIRA SUA CHAVE">
+            <button class="btn btn-blue" onclick="validar()">AUTENTICAR</button>
+        </div>
+
+        <div id="opcoes">
+            <div class="item"><span>Aimbot Automático</span> <input type="checkbox" class="checkbox"></div>
+            <div class="item"><span>Aim FOV</span> <input type="checkbox" class="checkbox"></div>
+            <div class="item"><span>Aim Legit</span> <input type="checkbox" class="checkbox"></div>
+            <div class="item"><span>ESP Caixa 3D</span> <input type="checkbox" class="checkbox"></div>
+            <div class="item"><span>ESP Esqueleto</span> <input type="checkbox" class="checkbox"></div>
+            <div class="item"><span>ESP Linha</span> <input type="checkbox" class="checkbox"></div>
+            
+            <div id="loading-zone">
+                <span id="percent" style="color: #4a90e2; font-weight: bold;">0%</span>
+                <div class="bar-bg"><div id="bar" class="bar-fill"></div></div>
+                <p style="font-size: 10px; color: #888; margin-top: 10px;">Injetando scripts na memória...</p>
+            </div>
+
+            <button id="inject-btn" class="btn btn-green" onclick="injetar()">INJETAR AGORA</button>
+        </div>
+
+        <div id="final-msg">
+            <span class="aviso-critico">⚠️ ATENÇÃO ⚠️</span>
+            <p style="margin-top: 15px; font-size: 16px;">O xit foi injetado com sucesso.</p>
+            <p style="color: #4a90e2; font-weight: bold; font-size: 18px;">NÃO FECHE ESTA ABA!</p>
+            <p style="font-size: 12px; color: #666; margin-top: 10px;">Mantenha o navegador aberto para o funcionamento do menu flutuante.</p>
+        </div>
+    </div>
+
+    <script>
+        function validar() {
+            var senha = document.getElementById('key').value.trim();
+            if (senha === "123ff") {
+                document.getElementById('login-area').style.display = 'none';
+                document.getElementById('opcoes').style.display = 'block';
+                document.getElementById('titulo').innerText = "FUNÇÕES ELITE";
+            } else {
+                alert("KEY INVÁLIDA!");
+            }
+        }
+
+        function injetar() {
+            var btn = document.getElementById('inject-btn');
+            var zone = document.getElementById('loading-zone');
+            var bar = document.getElementById('bar');
+            var pct = document.getElementById('percent');
+            var opcoes = document.getElementById('opcoes');
+            var finalMsg = document.getElementById('final-msg');
+            var header = document.getElementById('titulo');
+
+            btn.style.display = 'none';
+            zone.style.display = 'block';
+
+            var width = 0;
+            var id = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(id);
+                    // Esconde as opções e mostra a mensagem de não fechar
+                    opcoes.style.display = 'none';
+                    header.innerText = "STATUS: ATIVO";
+                    finalMsg.style.display = 'block';
+                } else {
+                    width++;
+                    bar.style.width = width + '%';
+                    pct.innerHTML = width + '%';
+                }
+            }, 35);
+        }
+    </script>
+
+</body>
+</html>
